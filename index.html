@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>English to English Dictionary</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a2f73">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{--bg:#f4f7fc;--card:#fff;--ink:#14202e;--mute:#64748b;--brand:#0f5bd8;--red:#e63946;--line:#e2e8f1;--chip:#e7efff;--sh:0 2px 12px rgba(15,50,110,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#0b121b;--card:#141d29;--ink:#e9eff7;--mute:#93a3b8;--brand:#6aa8ff;--red:#ff6b78;--line:#223045;--chip:#1b2d47;--sh:none;color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+header{background:linear-gradient(135deg,#0f5bd8,#0a2f73);color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 22px;border-radius:0 0 26px 26px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.top img{width:40px;height:40px;border-radius:10px}
+.top h1{font-size:18px;margin:0;line-height:1.15}
+.top small{opacity:.8;font-size:12px}
+.sbox{position:relative}
+#q{width:100%;border:0;border-radius:16px;padding:15px 48px 15px 46px;font-size:17px;background:#fff;color:#14202e;outline:none;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.sbox svg{position:absolute;left:15px;top:15px;width:20px;height:20px;stroke:#64748b}
+#clr{position:absolute;right:6px;top:6px;border:0;background:none;font-size:22px;color:#64748b;width:38px;height:38px;display:none}
+#sug{position:absolute;left:0;right:0;top:58px;background:var(--card);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);overflow:hidden;z-index:9;display:none}
+#sug button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:12px 16px;font-size:16px;border-bottom:1px solid var(--line)}
+main{max-width:720px;margin:0 auto;padding:16px}
+.card{background:var(--card);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:var(--sh);border:1px solid var(--line)}
+.lbl{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--mute);margin:0 0 10px;font-weight:600}
+.wotd{background:linear-gradient(135deg,#e63946,#b5172a);color:#fff;border:0;cursor:pointer}
+.wotd .lbl{color:#ffd9dd}.wotd h2{margin:0;font-size:30px}.wotd p{margin:4px 0 0;opacity:.95}
+.hw{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.hw h2{font-size:36px;margin:0;color:var(--brand);word-break:break-word;line-height:1.15}
+.ph{color:var(--mute);margin:2px 0 0;display:flex;align-items:center;gap:8px}
+.ib{border:0;background:var(--chip);color:var(--brand);border-radius:50%;width:42px;height:42px;font-size:19px;flex:none}
+.ib.on{background:#ffd166;color:#7a4b00}
+.pos{display:inline-block;background:var(--brand);color:#fff;font-size:12px;font-weight:700;border-radius:8px;padding:2px 11px;margin:14px 0 6px;text-transform:lowercase}
+.df{display:flex;gap:10px;margin:10px 0}
+.df i{font-style:normal;font-weight:700;color:var(--red);min-width:20px}
+.df p{margin:0;font-size:17px}
+.ex{margin:5px 0 0!important;color:var(--mute);font-size:15px!important;font-style:italic;border-left:3px solid var(--red);padding-left:10px}
+.row{margin:10px 0 0;font-size:13px;color:var(--mute);font-weight:600}
+.chip{display:inline-block;border:0;background:var(--chip);color:var(--brand);font-size:15px;font-weight:500;border-radius:16px;padding:5px 13px;margin:5px 6px 0 0}
+.chip.a{background:#fde8ea;color:#b5172a}
+@media(prefers-color-scheme:dark){.chip.a{background:#3a1c22;color:#ff9aa4}}
+.item{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;color:var(--ink);font-size:18px;padding:13px 2px;border-bottom:1px solid var(--line);text-align:left}
+.item small{color:var(--mute)}
+.msg{text-align:center;color:var(--mute);padding:32px 12px}
+.msg b{display:block;font-size:40px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;color:var(--mute);padding:9px 0 8px;font-size:12px}
+nav button b{display:block;font-size:20px;font-weight:400}
+nav button.on{color:var(--brand);font-weight:700}
+.cr{text-align:center;font-size:11px;color:var(--mute);opacity:.75;margin-top:20px}
+#splash{position:fixed;inset:0;background:linear-gradient(160deg,#0f5bd8,#06214f);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99;transition:opacity .5s}
+#splash img{width:104px;height:104px;border-radius:26px;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+#splash h1{font-size:24px;margin:18px 0 2px}#splash p{margin:0;opacity:.8}
+#splash small{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom,0px));font-size:11px;opacity:.6;letter-spacing:.5px}
+</style>
+</head>
+<body>
+<div id="splash"><img src="icon.svg" alt=""><h1>English to English Dictionary</h1><p>Meanings · Synonyms · Antonyms</p><small>by AbdulRehman Nizamani</small></div>
+<header>
+ <div class="top"><img src="icon.svg" alt="logo"><div><h1>English to English<br>Dictionary</h1></div></div>
+ <div class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+ <input id="q" type="search" placeholder="Search any English word" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"><button id="clr" aria-label="Clear">×</button><div id="sug"></div></div>
+</header>
+<main id="app"></main>
+<nav><button data-t="home" class="on"><b>⌕</b>Search</button><button data-t="hist"><b>↺</b>History</button><button data-t="fav"><b>★</b>Saved</button></nav>
+<script>
+const $=s=>document.querySelector(s),app=$("#app"),q=$("#q"),sug=$("#sug");
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let tab="home",cur=null,audio=null;
+const WOTD=["serendipity","resilient","eloquent","ephemeral","meticulous","benevolent","tenacious","candid","lucid","ambiguous","diligent","gratitude","vivid","pragmatic","zealous","humble","profound","quaint","radiant","sincere","versatile","wisdom","curious","harmony","integrity","noble","swift","tranquil","ardent","vibrant"];
+const hist=()=>ls.get("hist",[]),favs=()=>ls.get("fav",[]);
+function addHist(w){let h=hist().filter(x=>x!==w);h.unshift(w);ls.set("hist",h.slice(0,60))}
+async function lookup(w){
+ w=w.trim().toLowerCase();if(!w)return;
+ sug.style.display="none";q.blur();
+ app.innerHTML='<div class="msg"><b>…</b>Searching “'+esc(w)+'”</div>';
+ let data=null,offline=false;
+ try{const r=await fetch("https://api.dictionaryapi.dev/v2/entries/en/"+encodeURIComponent(w));
+  if(r.ok){data=await r.json();ls.set("w:"+w,data)}else if(r.status!==404)offline=true;
+ }catch(e){offline=true}
+ if(!data)data=ls.get("w:"+w,null);
+ if(!data){app.innerHTML=offline?'<div class="msg"><b>📡</b>You’re offline and “'+esc(w)+'” isn’t saved yet.<br>Words you search online are saved for offline use.</div>':'<div class="msg"><b>🔍</b>No definition found for “'+esc(w)+'”.<br>Check the spelling and try again.</div>';return}
+ cur=w;addHist(w);render(w,data);scrollTo(0,0);
+}
+function uniq(a){return [...new Set(a)].slice(0,8)}
+function chips(a,c){return a.map(x=>'<button class="chip '+c+'" data-w="'+esc(x)+'">'+esc(x)+'</button>').join("")}
+function render(w,data){
+ const ph=data.flatMap(e=>e.phonetics||[]),txt=(data.find(e=>e.phonetic)||{}).phonetic||(ph.find(p=>p.text)||{}).text||"",au=(ph.find(p=>p.audio)||{}).audio||"";
+ const saved=favs().includes(w);
+ let h='<div class="card"><div class="hw"><div><h2>'+esc(w)+'</h2><div class="ph">'+esc(txt)+'</div></div><div style="display:flex;gap:8px">'+(au?'<button class="ib" id="spk" data-a="'+esc(au)+'" aria-label="Listen">🔊</button>':'')+'<button class="ib'+(saved?' on':'')+'" id="fav" aria-label="Save">★</button></div></div>';
+ const by={};
+ data.forEach(e=>(e.meanings||[]).forEach(m=>{(by[m.partOfSpeech]=by[m.partOfSpeech]||{d:[],s:[],a:[]});const o=by[m.partOfSpeech];o.d.push(...m.definitions);o.s.push(...(m.synonyms||[]));o.a.push(...(m.antonyms||[]));m.definitions.forEach(d=>{o.s.push(...(d.synonyms||[]));o.a.push(...(d.antonyms||[]))})}));
+ for(const p in by){const o=by[p];h+='<span class="pos">'+esc(p)+'</span>';
+  o.d.slice(0,5).forEach((d,i)=>{h+='<div class="df"><i>'+(i+1)+'</i><div><p>'+esc(d.definition)+'</p>'+(d.example?'<p class="ex">“'+esc(d.example)+'”</p>':'')+'</div></div>'});
+  const s=uniq(o.s),a=uniq(o.a);
+  if(s.length)h+='<div class="row">SYNONYMS</div>'+chips(s,"");
+  if(a.length)h+='<div class="row">ANTONYMS</div>'+chips(a,"a");
+ }
+ app.innerHTML=h+'</div><div class="cr">Made by AbdulRehman Nizamani</div>';
+}
+function list(arr,title,empty){
+ app.innerHTML='<div class="card"><p class="lbl">'+title+'</p>'+(arr.length?arr.map(w=>'<button class="item" data-w="'+esc(w)+'">'+esc(w)+'<small>›</small></button>').join(""):'<div class="msg">'+empty+'</div>')+'</div>'+(tab==="hist"&&arr.length?'<button class="chip" id="clh">Clear history</button>':'');
+}
+function home(){
+ const wd=WOTD[Math.floor(Date.now()/864e5)%WOTD.length],h=hist().slice(0,6);
+ app.innerHTML='<div class="card wotd" data-w="'+wd+'"><p class="lbl">Word of the day</p><h2>'+wd+'</h2><p>Tap to see meaning, synonyms and antonyms →</p></div>'+
+ (h.length?'<div class="card"><p class="lbl">Recent searches</p>'+h.map(w=>'<button class="chip" data-w="'+esc(w)+'">'+esc(w)+'</button>').join("")+'</div>':'<div class="msg"><b>📖</b>Search any English word to begin.</div>')+'<div class="cr">English to English Dictionary · Made by AbdulRehman Nizamani</div>';
+}
+function go(t){tab=t;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+ if(t==="home")home();else if(t==="hist")list(hist(),"History","No searches yet.");else list(favs(),"Saved words","Tap ★ on a word to save it.")}
+document.addEventListener("click",e=>{
+ const nb=e.target.closest("nav button");if(nb){go(nb.dataset.t);return}
+ const w=e.target.closest("[data-w]");if(w&&!w.dataset.t){q.value="";clr.style.display="none";lookup(w.dataset.w);return}
+ if(e.target.closest("#spk")){try{if(audio)audio.pause();audio=new Audio(e.target.closest("#spk").dataset.a);audio.play()}catch(x){}}
+ if(e.target.closest("#fav")){let f=favs();f=f.includes(cur)?f.filter(x=>x!==cur):[cur,...f];ls.set("fav",f);e.target.closest("#fav").classList.toggle("on")}
+ if(e.target.id==="clh"){ls.set("hist",[]);go("hist")}
+ if(!e.target.closest(".sbox"))sug.style.display="none";
+});
+const clr=$("#clr");let tm;
+q.addEventListener("input",()=>{const v=q.value.trim().toLowerCase();clr.style.display=v?"block":"none";clearTimeout(tm);if(!v){sug.style.display="none";return}
+ tm=setTimeout(async()=>{let s=[];try{const r=await fetch("https://api.datamuse.com/sug?max=7&s="+encodeURIComponent(v));s=(await r.json()).map(x=>x.word)}catch(e){s=[...new Set([...hist(),...favs()])].filter(x=>x.startsWith(v)).slice(0,7)}
+  sug.innerHTML=s.map(x=>'<button data-w="'+esc(x)+'">'+esc(x)+'</button>').join("");sug.style.display=s.length?"block":"none"},180)});
+q.addEventListener("keydown",e=>{if(e.key==="Enter")lookup(q.value)});
+clr.onclick=()=>{q.value="";clr.style.display="none";sug.style.display="none";go("home");q.focus()};
+setTimeout(()=>{const s=$("#splash");s.style.opacity=0;setTimeout(()=>s.remove(),500)},1400);
+if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+home();
+</script>
+</body>
+</html>
